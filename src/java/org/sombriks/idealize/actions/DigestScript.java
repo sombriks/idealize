@@ -1,5 +1,6 @@
 package org.sombriks.idealize.actions;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class DigestScript {
@@ -13,7 +14,12 @@ public class DigestScript {
     }
 
     public int execute() {
-        System.out.println("Executing digest script %s %s".formatted(buildScript, force));
-        return 1;
+        if (buildScript == null)
+            throw new RuntimeException("Build script path cannot be null");
+        if (!Files.exists(buildScript))
+            throw new RuntimeException("Build script path does not exists");
+        if (Files.isDirectory(buildScript))
+            throw new RuntimeException("Build script path can not be a directory");
+        return 0;
     }
 }

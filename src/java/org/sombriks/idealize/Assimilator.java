@@ -31,7 +31,12 @@ public class Assimilator implements Callable<Integer> {
     }
 
     public static int execute(String... args) {
-        return new CommandLine(new Assimilator()).execute(args);
+        CommandLine cmd = new CommandLine(new Assimilator());
+        cmd.setExecutionExceptionHandler((ex, commandLine, parseResult) -> {
+            System.err.println("Import failed:[%s]".formatted(ex.getMessage()));
+            return 1;
+        });
+        return cmd.execute(args);
     }
 
     public static void main(String... args) {

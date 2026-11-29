@@ -1,24 +1,16 @@
 //JAVA 25+
 //GAV org.sombriks:idealize:0.0.1-SNAPSHOT
 //DEPS info.picocli:picocli:4.7.7
+//DEPS org.junit.jupiter:junit-jupiter:6.1.3
+//DEPS org.junit.platform:junit-platform-console:6.1.3
 //SOURCES **/*.java
 //FILES ../resources
 
 public class IDEALize {
     public static void main(String... args) {
-        String arg = "";
-        if (args.length != 0) {
-            arg = args[0];
+        if (args.length != 0 && "--test".equals(args[0])) {
+            org.junit.platform.console.ConsoleLauncher.main("execute", "--select-package", "org.sombriks.idealize");
         }
-        var result = switch (arg) {
-            case "--test" -> {
-                // run test cases instead
-                yield 0;
-            }
-            default -> {
-                yield org.sombriks.idealize.Assimilator.execute(args);
-            }
-        };
-        System.exit(result);
+        System.exit(org.sombriks.idealize.Assimilator.execute(args));
     }
 }
