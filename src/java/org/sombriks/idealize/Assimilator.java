@@ -5,6 +5,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.concurrent.Callable;
 
@@ -26,7 +27,7 @@ public class Assimilator implements Callable<Integer> {
     private Path buildScript;
 
     @Override
-    public Integer call() {
+    public Integer call() throws IOException {
         return new DigestScript(buildScript, force).execute();
     }
 

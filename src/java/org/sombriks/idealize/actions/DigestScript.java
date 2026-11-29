@@ -1,9 +1,14 @@
 package org.sombriks.idealize.actions;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import org.sombriks.idealize.buildscripts.BuildScript;
+
 public class DigestScript {
+
+    private static final String SUPPORTED_SCRIPTS = "(pom\\.xml|build\\.gradle|.+\\.java)";
 
     private final Path buildScript;
     private final boolean force;
@@ -13,13 +18,24 @@ public class DigestScript {
         this.force = force;
     }
 
-    public int execute() {
+    public int execute() throws IOException {
         if (buildScript == null)
-            throw new RuntimeException("Build script path cannot be null");
+            throw new IllegalArgumentException("Build script path cannot be null");
         if (!Files.exists(buildScript))
-            throw new RuntimeException("Build script path does not exists");
+            throw new IllegalArgumentException("Build script path does not exists");
         if (Files.isDirectory(buildScript))
-            throw new RuntimeException("Build script path can not be a directory");
+            throw new IllegalArgumentException("Build script path can not be a directory");
+        if (Files.size(buildScript) == 0)
+            throw new IllegalArgumentException("Build script cannot be empty");
+        if (!buildScript.getFileName().toString().matches(SUPPORTED_SCRIPTS))
+            throw new IllegalArgumentException("The provided build script is not supported");
+
+        Path wd = buildScript.toAbsolutePath().getParent();
+        Path dotIDEA = wd.resolve(".idea");
+        if (Files.exists(dotIDEA) && !force)
+            throw new IllegalArgumentException("The `.idea` directory already exists");
+
+        BuildScript build = BuildScript.fromPath(buildScript);
         return 0;
     }
 }

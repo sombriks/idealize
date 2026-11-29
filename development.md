@@ -10,6 +10,7 @@ mkdir -p src/java/org/sombriks/idealize/{actions,buildscripts,outputs}
 touch src/resources/app.properties
 touch src/java/org/sombriks/idealize/Assimilator.java
 touch src/java/org/sombriks/idealize/actions/DigestScript.java
+touch src/java/org/sombriks/idealize/actions/DigestScriptTest.java
 touch src/java/org/sombriks/idealize/buildscripts/MavenPom.java
 touch src/java/org/sombriks/idealize/buildscripts/GradleBuild.java
 touch src/java/org/sombriks/idealize/buildscripts/JbangRoot.java
@@ -17,7 +18,12 @@ touch src/java/org/sombriks/idealize/outputs/LibraryXML.java
 touch src/java/org/sombriks/idealize/outputs/MiscXML.java
 touch src/java/org/sombriks/idealize/outputs/ModuleXML.java
 touch src/java/org/sombriks/idealize/outputs/ProjectIML.java
-jbang init src/java/IDEALize.java
+jbang init \
+--java 25+ \
+--deps info.picocli:picocli:4.7.7,\
+org.junit.jupiter:junit-jupiter:6.1.3,\
+org.junit.platform:junit-platform-console:6.1.3 \
+src/java/IDEALize.java
 jbang alias add --name idealize --file . src/java/IDEALize.java
 jbang alias add --name test --file . src/java/IDEALize.java -- --test
 ```
