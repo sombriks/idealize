@@ -14,6 +14,7 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public BuildScript process() {
+
         return this;
     }
 
@@ -24,7 +25,8 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public Path getSourcesPath() {
-        return null;
+        // that might be very wrong
+        return getOriginalPath();
     }
 
     @Override

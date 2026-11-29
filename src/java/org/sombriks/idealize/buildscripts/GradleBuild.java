@@ -22,24 +22,29 @@ public class GradleBuild implements BuildScript {
         return originalPath;
     }
 
+
     @Override
     public Path getSourcesPath() {
-        return null;
+        // an educated guess
+        return getOriginalPath().getParent().resolve("src", "main", "java");
     }
 
     @Override
     public Path getResourcesPath() {
-        return null;
+        // an educated guess
+        return getOriginalPath().getParent().resolve("src", "main", "resources");
     }
 
     @Override
     public Path getTestSourcesPath() {
-        return null;
+        // an educated guess
+        return getOriginalPath().getParent().resolve("src", "test", "java");
     }
 
     @Override
     public Path getTestResourcesPath() {
-        return null;
+        // an educated guess
+        return getOriginalPath().getParent().resolve("src", "test", "resources");
     }
 
     @Override
