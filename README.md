@@ -19,12 +19,17 @@ It runs on [jbang][jbang]
 
 > $ jbang idealize@sombriks/idealize [_OPTIONS_] _BUILD-SCRIPT_
 
-Use `-pf` or `--project-root` to choose the directory where generated project
-files will be placed. By default, the directory containing the build script is
-used:
+Use `-pr` or `--project-root` to choose the directory where generated project
+files will be placed. By default, it is the current working directory.
 
 ```bash
-jbang idealize@sombriks/idealize --project-root ./my-project pom.xml
+jbang idealize@sombriks/idealize --project-root path/to/my-project pom.xml
+```
+
+Use `-f` or `--force` to overwrite existing files in `.idea` folder.
+
+```bash
+jbang idealize@sombriks/idealize --force build.gradle
 ```
 
 Digest Gradle:
@@ -45,7 +50,7 @@ Digest jbang:
 jbang idealize@sombriks/idealize JbangScriptName.java
 ```
 
-A nice `.idea` folder will appear in your working directory.
+A nice `.idea` folder will appear and intellij will be happy.
 
 ## Roadmap
 
@@ -55,5 +60,7 @@ A nice `.idea` folder will appear in your working directory.
 - [ ] borg mode, create jbang roots from other tools
 
 ## Motivation
+
+I needed to debug a thing.
 
 ## Noteworthy

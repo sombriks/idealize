@@ -1,10 +1,14 @@
 package org.sombriks.idealize.actions;
 
+import org.sombriks.idealize.buildscripts.BuildScript;
+import org.sombriks.idealize.outputs.LibraryXML;
+import org.sombriks.idealize.outputs.MiscXML;
+import org.sombriks.idealize.outputs.ModuleXML;
+import org.sombriks.idealize.outputs.ProjectIML;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
-import org.sombriks.idealize.buildscripts.BuildScript;
 
 public class DigestScript {
 
@@ -41,9 +45,21 @@ public class DigestScript {
         Path dotIDEA = root.resolve(".idea");
         if (Files.exists(dotIDEA) && !force)
             throw new IllegalArgumentException("The `.idea` directory already exists. use --force to generate anyway.");
-        System.out.println("Generating .idea directory at [%s] from [%s]".formatted(root, buildScript));
+
+        System.out.println("Generating `.idea` directory at [%s] from [%s]".formatted(root, buildScript));
         BuildScript build = BuildScript.fromPath(buildScript).execute();
 
+        ProjectIML iml = new ProjectIML(build);
+        ModuleXML module = new ModuleXML(build);
+        MiscXML misc = new MiscXML(build);
+        LibraryXML library = new LibraryXML(build);
+
+        iml.output(dotIDEA, force);
+        module.output(dotIDEA, force);
+        misc.output(dotIDEA, force);
+        library.output(dotIDEA, force);
+
+        System.out.println("Generated [%s], go check the result!".formatted(dotIDEA));
         return 0;
     }
 }
