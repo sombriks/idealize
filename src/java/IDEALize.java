@@ -9,7 +9,7 @@
 public class IDEALize {
     public static void main(String... args) {
         if (args.length != 0 && "--test".equals(args[0])) {
-            org.junit.platform.console.ConsoleLauncher.main("execute", "--select-package", "org.sombriks.idealize");
+            org.junit.platform.console.ConsoleLauncher.main("process", "--select-package", "org.sombriks.idealize");
         }
         System.exit(org.sombriks.idealize.Assimilator.execute(args));
     }

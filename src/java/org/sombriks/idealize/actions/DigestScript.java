@@ -47,7 +47,7 @@ public class DigestScript {
             throw new IllegalArgumentException("The `.idea` directory already exists. use --force to generate anyway.");
 
         System.out.println("Generating `.idea` directory at [%s] from [%s]".formatted(root, buildScript));
-        BuildScript build = BuildScript.fromPath(buildScript).execute();
+        BuildScript build = BuildScript.fromPath(buildScript).process();
 
         ProjectIML iml = new ProjectIML(build);
         ModuleXML module = new ModuleXML(build);
