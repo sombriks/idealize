@@ -1,4 +1,6 @@
 //JAVA 25+
+//GAV org.sombriks:idealize:0.0.1-SNAPSHOT
+//DEPS info.picocli:picocli:4.7.7
 //SOURCES **/*.java
 //FILES ../resources
 
@@ -9,21 +11,12 @@ public class IDEALize {
             arg = args[0];
         }
         var result = switch (arg) {
-            case "pom.xml" -> {
-                System.out.println("Digesting maven pom ile...");
-                yield 0;
-            }
-            case "build.gradle" -> {
-                System.out.println("Digesting gradle build file...");
-                yield 0;
-            }
-            case String s when s.endsWith(".java") -> {
-                System.out.println("Digesting JBang script file...");
+            case "--test" -> {
+                // run test cases instead
                 yield 0;
             }
             default -> {
-                System.err.println("Unknown build script: '%s'".formatted(arg));
-                yield 1;
+                yield org.sombriks.idealize.Assimilator.execute(args);
             }
         };
         System.exit(result);

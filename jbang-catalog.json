@@ -3,6 +3,13 @@
     "idealize": {
       "script-ref": "src/java/IDEALize.java",
       "enable-preview": false
+    },
+    "test": {
+      "script-ref": "src/java/IDEALize.java",
+      "arguments": [
+        "--test"
+      ],
+      "enable-preview": false
     }
   }
 }

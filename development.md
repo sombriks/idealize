@@ -1,0 +1,34 @@
+# Development
+
+details about project daily tasks
+
+## Initial setup
+
+```bash
+mkdir -p src/{java,resources}
+mkdir -p src/java/org/sombriks/idealize/{actions,buildscripts,outputs}
+touch src/resources/app.properties
+touch src/java/org/sombriks/idealize/Assimilator.java
+touch src/java/org/sombriks/idealize/actions/DigestScript.java
+touch src/java/org/sombriks/idealize/buildscripts/MavenPom.java
+touch src/java/org/sombriks/idealize/buildscripts/GradleBuild.java
+touch src/java/org/sombriks/idealize/buildscripts/JbangRoot.java
+touch src/java/org/sombriks/idealize/outputs/LibraryXML.java
+touch src/java/org/sombriks/idealize/outputs/MiscXML.java
+touch src/java/org/sombriks/idealize/outputs/ModuleXML.java
+touch src/java/org/sombriks/idealize/outputs/ProjectIML.java
+jbang init src/java/IDEALize.java
+jbang alias add --name idealize --file . src/java/IDEALize.java
+jbang alias add --name test --file . src/java/IDEALize.java -- --test
+```
+
+## Testing
+
+```bash
+./jbang test@.
+```
+
+## Noteworthy
+
+- the `jbang-catalog.json` is a good way to mark the project root in a scenario 
+  where several jbang scripts can dwell side by side.

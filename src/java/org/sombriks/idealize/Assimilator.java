@@ -1,0 +1,40 @@
+package org.sombriks.idealize;
+
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.Parameters;
+
+import java.nio.file.Path;
+import java.util.concurrent.Callable;
+
+import org.sombriks.idealize.actions.DigestScript;
+
+@Command(
+        name = "idealize",
+        description = "Generate IntelliJ project files from an existing build script.",
+        version = "0.0.1-SNAPSHOT",
+        mixinStandardHelpOptions = true
+)
+public class Assimilator implements Callable<Integer> {
+
+    @Option(names = {"-f", "--force"}, description = "Overwrite existing IDEA files, beware!")
+    private boolean force;
+
+    @Parameters(index = "0", arity = "1", paramLabel = "BUILD-SCRIPT",
+            description = "Build script to assimilate")
+    private Path buildScript;
+
+    @Override
+    public Integer call() {
+        return new DigestScript(buildScript, force).execute();
+    }
+
+    public static int execute(String... args) {
+        return new CommandLine(new Assimilator()).execute(args);
+    }
+
+    public static void main(String... args) {
+        System.exit(execute(args));
+    }
+}

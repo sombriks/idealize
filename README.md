@@ -17,6 +17,8 @@ It runs on [jbang][jbang]
 
 ## Usage
 
+> $ jbang idealize@sombriks/idealize [_OPTIONS_] _BUILD-SCRIPT_
+
 Digest Gradle:
 
 ```bash
@@ -35,7 +37,7 @@ Digest jbang:
 jbang idealize@sombriks/idealize JbangScriptName.java
 ```
 
-A nice `.idea` folder will appear
+A nice `.idea` folder will appear in your working directory.
 
 ## Roadmap
 
