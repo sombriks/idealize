@@ -17,9 +17,25 @@ It runs on [jbang][jbang]
 
 ## Usage
 
-```bash
+Digest Gradle:
 
+```bash
+jbang idealize@sombriks/idealize build.gradle
 ```
+
+Digest maven:
+
+```bash
+jbang idealize@sombriks/idealize pom.xml
+```
+
+Digest jbang:
+
+```bash
+jbang idealize@sombriks/idealize JbangScriptName.java
+```
+
+A nice `.idea` folder will appear
 
 ## Roadmap
 
