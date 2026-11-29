@@ -1,5 +1,6 @@
 package org.sombriks.idealize.buildscripts;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Set;
@@ -13,7 +14,7 @@ public class GradleBuild implements BuildScript {
     }
 
     @Override
-    public BuildScript process() {
+    public BuildScript process() throws IOException {
         return this;
     }
 

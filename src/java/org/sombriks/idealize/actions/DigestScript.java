@@ -46,19 +46,22 @@ public class DigestScript {
         if (Files.exists(dotIDEA) && !force)
             throw new IllegalArgumentException("The `.idea` directory already exists. use --force to generate anyway.");
 
-        System.out.println("Generating `.idea` directory at [%s] from [%s]".formatted(root, buildScript));
-        BuildScript build = BuildScript.fromPath(buildScript).process();
+        try {
+            System.out.println("Generating `.idea` directory at [%s] from [%s]".formatted(root, buildScript));
+            BuildScript build = BuildScript.fromPath(buildScript).process();
 
-        ProjectIML iml = new ProjectIML(build);
-        ModuleXML module = new ModuleXML(build);
-        MiscXML misc = new MiscXML(build);
-        LibraryXML library = new LibraryXML(build);
+            ProjectIML iml = new ProjectIML(build);
+            ModuleXML module = new ModuleXML(build);
+            MiscXML misc = new MiscXML(build);
+            LibraryXML library = new LibraryXML(build);
 
-        iml.output(dotIDEA, force);
-        module.output(dotIDEA, force);
-        misc.output(dotIDEA, force);
-        library.output(dotIDEA, force);
-
+            iml.output(dotIDEA, force);
+            module.output(dotIDEA, force);
+            misc.output(dotIDEA, force);
+            library.output(dotIDEA, force);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("Generated [%s], go check the result!".formatted(dotIDEA));
         return 0;
     }

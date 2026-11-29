@@ -1,5 +1,6 @@
 package org.sombriks.idealize.buildscripts;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Set;
@@ -13,7 +14,7 @@ public interface BuildScript {
         throw new IllegalArgumentException("Unable to resolve the build script");
     }
 
-    BuildScript process();
+    BuildScript process() throws IOException, InterruptedException;
 
     //@formatter:off
     Path getOriginalPath();
@@ -30,6 +31,8 @@ public interface BuildScript {
     //@formatter:on
 
     interface JvmDetails {
+        String getJavaVersion();
+        String getJavaHome();
     }
 
     interface Dependency {
