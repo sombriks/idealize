@@ -12,10 +12,12 @@ public class DigestScript {
 
     private final Path buildScript;
     private final boolean force;
+    private final Path projectRoot;
 
-    public DigestScript(Path buildScript, boolean force) {
+    public DigestScript(Path buildScript, boolean force, Path projectRoot) {
         this.buildScript = buildScript;
         this.force = force;
+        this.projectRoot = projectRoot;
     }
 
     public int execute() throws IOException {
@@ -30,12 +32,18 @@ public class DigestScript {
         if (!buildScript.getFileName().toString().matches(SUPPORTED_SCRIPTS))
             throw new IllegalArgumentException("The provided build script is not supported");
 
-        Path wd = buildScript.toAbsolutePath().getParent();
-        Path dotIDEA = wd.resolve(".idea");
-        if (Files.exists(dotIDEA) && !force)
-            throw new IllegalArgumentException("The `.idea` directory already exists");
+        Path root = projectRoot == null
+                ? Path.of("").toAbsolutePath().normalize()
+                : projectRoot.toAbsolutePath().normalize();
+        if (!Files.exists(root) || !Files.isDirectory(root))
+            throw new IllegalArgumentException("Project root must be an existing directory");
 
-        BuildScript build = BuildScript.fromPath(buildScript);
+        Path dotIDEA = root.resolve(".idea");
+        if (Files.exists(dotIDEA) && !force)
+            throw new IllegalArgumentException("The `.idea` directory already exists. use --force to generate anyway.");
+        System.out.println("Generating .idea directory at [%s] from [%s]".formatted(root, buildScript));
+        BuildScript build = BuildScript.fromPath(buildScript).execute();
+
         return 0;
     }
 }

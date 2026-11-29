@@ -19,6 +19,14 @@ It runs on [jbang][jbang]
 
 > $ jbang idealize@sombriks/idealize [_OPTIONS_] _BUILD-SCRIPT_
 
+Use `-pf` or `--project-root` to choose the directory where generated project
+files will be placed. By default, the directory containing the build script is
+used:
+
+```bash
+jbang idealize@sombriks/idealize --project-root ./my-project pom.xml
+```
+
 Digest Gradle:
 
 ```bash
@@ -49,4 +57,3 @@ A nice `.idea` folder will appear in your working directory.
 ## Motivation
 
 ## Noteworthy
-
