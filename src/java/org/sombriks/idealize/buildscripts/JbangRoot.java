@@ -2,6 +2,7 @@ package org.sombriks.idealize.buildscripts;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,6 +13,8 @@ public class JbangRoot implements BuildScript {
     private final Path originalPath;
 
     private String projectMame;
+    private JvmDetails jvmDetails;
+    private Map<String, Set<Dependency>> libraries = new HashMap<>();
 
     public JbangRoot(Path originalPath) {
         this.originalPath = originalPath;
@@ -25,15 +28,38 @@ public class JbangRoot implements BuildScript {
         if (exitCode != 0)
             throw new RuntimeException("jbang info tools failed with exit code " + exitCode);
         org.json.JSONObject info = new org.json.JSONObject(data);
-        List<String> resolvedDependencies = info
+        projectMame = info.getString("mainClass");
+        jvmDetails = new JvmDetails(){
+            @Override
+            public String getJavaVersion() {
+                return info.getString("javaVersion");
+            }
+
+            @Override
+            public String getJavaHome() {
+                return info.getString("availableJdkPath");
+            }
+        };
+        Set<Dependency> resolvedDependencies = info
                 .getJSONArray("resolvedDependencies")
                 .toList()
                 .stream()
                 .map(Object::toString)
-                .toList();
-        projectMame = info.getString("mainClass");
-        String javaVersion = info.getString("javaVersion");
-        String javaHome = info.getString("availableJdkPath");
+                .map(s -> (Dependency) new Dependency() {
+                    @Override
+                    public String getName() {
+                        return s;
+                    }
+
+                    @Override
+                    public String getPath() {
+                        return s;
+                    }
+                })
+                .collect(Collectors.toSet());
+        libraries.put("resolvedDependencies", resolvedDependencies);
+        // TODO parse maven coordinates
+        //  and do a better job on source folder detection
         return this;
     }
 
@@ -65,7 +91,7 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public String getProjectName() {
-        return this.projectMame;
+        return projectMame;
     }
 
     @Override
@@ -85,11 +111,11 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public JvmDetails getJvmDetails() {
-        return null;
+        return jvmDetails;
     }
 
     @Override
     public Map<String, Set<Dependency>> getLibraries() {
-        return Map.of();
+        return libraries;
     }
 }

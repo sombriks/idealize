@@ -36,5 +36,7 @@ public interface BuildScript {
     }
 
     interface Dependency {
+        String getName();
+        String getPath();
     }
 }
