@@ -32,11 +32,36 @@ public interface BuildScript {
 
     interface JvmDetails {
         String getJavaVersion();
+
         String getJavaHome();
     }
 
     interface Dependency {
         String getName();
+
         String getPath();
+    }
+
+    abstract class MavenLaytout implements BuildScript {
+
+        @Override
+        public  Path getSourcesPath() {
+            return getOriginalPath().getParent().resolve("src", "main", "java");
+        }
+
+        @Override
+        public  Path getResourcesPath() {
+            return getOriginalPath().getParent().resolve("src", "main", "resources");
+        }
+
+        @Override
+        public  Path getTestSourcesPath() {
+            return getOriginalPath().getParent().resolve("src", "test", "java");
+        }
+
+        @Override
+        public  Path getTestResourcesPath() {
+            return getOriginalPath().getParent().resolve("src", "test", "resources");
+        }
     }
 }

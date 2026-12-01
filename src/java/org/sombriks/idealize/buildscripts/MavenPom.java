@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Set;
 
-public class MavenPom implements BuildScript {
+public class MavenPom extends BuildScript.MavenLaytout {
 
     private final Path originalPath;
 
@@ -21,30 +21,6 @@ public class MavenPom implements BuildScript {
     @Override
     public Path getOriginalPath() {
         return originalPath;
-    }
-
-    @Override
-    public Path getSourcesPath() {
-        // an educated guess
-        return getOriginalPath().getParent().resolve("src", "main", "java");
-    }
-
-    @Override
-    public Path getResourcesPath() {
-        // an educated guess
-        return getOriginalPath().getParent().resolve("src", "main", "resources");
-    }
-
-    @Override
-    public Path getTestSourcesPath() {
-        // an educated guess
-        return getOriginalPath().getParent().resolve("src", "test", "java");
-    }
-
-    @Override
-    public Path getTestResourcesPath() {
-        // an educated guess
-        return getOriginalPath().getParent().resolve("src", "test", "resources");
     }
 
     @Override

@@ -58,8 +58,6 @@ public class JbangRoot implements BuildScript {
                 })
                 .collect(Collectors.toSet());
         libraries.put("resolvedDependencies", resolvedDependencies);
-        // TODO parse maven coordinates
-        //  and do a better job on source folder detection
         return this;
     }
 
@@ -70,8 +68,7 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public Path getSourcesPath() {
-        // that might be very wrong
-        return getOriginalPath();
+        return getOriginalPath().toAbsolutePath().normalize().getParent();
     }
 
     @Override
@@ -96,17 +93,17 @@ public class JbangRoot implements BuildScript {
 
     @Override
     public String getGroupId() {
-        return "";
+        return null;
     }
 
     @Override
     public String getArtifactId() {
-        return "";
+        return null;
     }
 
     @Override
     public String getVersion() {
-        return "";
+        return null;
     }
 
     @Override
