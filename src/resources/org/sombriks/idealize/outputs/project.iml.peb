@@ -9,8 +9,18 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-{% for libraryName in libraryNames %}
-    <orderEntry type="library" name="{{ libraryName }}" level="project" />
+{% for library in libraries %}
+    <orderEntry type="module-library" exported="">
+      <library name="{{ library.name }}">
+        <CLASSES>
+{% for dependency in library.dependencies %}
+          <root url="{{ dependency.url }}" />
+{% endfor %}
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
 {% endfor %}
   </component>
 </module>

@@ -49,14 +49,30 @@ public class ProjectIML implements OutputConfig {
         addSourceFolder(sourceFolders, build.getTestSourcesPath(), projectRoot, absoluteDotIDEA, true);
         addSourceFolder(sourceFolders, build.getTestResourcesPath(), projectRoot, absoluteDotIDEA, true);
 
-        List<String> libraryNames = new ArrayList<>();
-        Map<String, Set<BuildScript.Dependency>> libraries = build.getLibraries();
-        if (libraries != null) {
-            libraries.keySet().stream()
+        List<Map<String, Object>> libraries = new ArrayList<>();
+        Map<String, Set<BuildScript.Dependency>> configuredLibraries = build.getLibraries();
+        if (configuredLibraries != null) {
+            configuredLibraries.keySet().stream()
                     .filter(name -> name != null && !name.isBlank())
-                    .filter(name -> libraries.get(name) != null && !libraries.get(name).isEmpty())
+                    .filter(name -> configuredLibraries.get(name) != null
+                            && !configuredLibraries.get(name).isEmpty())
                     .sorted()
-                    .forEach(libraryNames::add);
+                    .forEach(name -> {
+                        List<Map<String, String>> dependencies = new ArrayList<>();
+                        for (BuildScript.Dependency dependency : configuredLibraries.get(name)) {
+                            if (dependency == null || dependency.getPath() == null
+                                    || dependency.getPath().isBlank()) {
+                                continue;
+                            }
+                            dependencies.add(Map.of("url", jarUrl(projectRoot, dependency.getPath())));
+                        }
+                        if (!dependencies.isEmpty()) {
+                            Map<String, Object> library = new java.util.HashMap<>();
+                            library.put("name", name);
+                            library.put("dependencies", dependencies);
+                            libraries.add(library);
+                        }
+                    });
         }
 
         PebbleEngine engine = new PebbleEngine.Builder()
@@ -66,7 +82,7 @@ public class ProjectIML implements OutputConfig {
         try (Writer writer = Files.newBufferedWriter(outputFile)) {
             template.evaluate(writer, Map.of(
                     "sourceFolders", sourceFolders,
-                    "libraryNames", libraryNames
+                    "libraries", libraries
             ));
         }
     }
@@ -90,6 +106,17 @@ public class ProjectIML implements OutputConfig {
                 "url", url,
                 "testSource", testSource
         ));
+    }
+
+    private String jarUrl(Path projectRoot, String jarPath) {
+        Path target = Path.of(jarPath).toAbsolutePath().normalize();
+        Path relative = projectRoot.relativize(target);
+        if (!relative.startsWith("..") && !relative.isAbsolute()) {
+            return "jar://$PROJECT_DIR$/"
+                    + relative.toString().replace('\\', '/')
+                    + "!/";
+        }
+        return "jar://" + target.toString().replace('\\', '/') + "!/";
     }
 
 }

@@ -249,7 +249,18 @@ class DigestScriptTest {
 
             @Override
             public Map<String, Set<Dependency>> getLibraries() {
-                return Map.of("resolvedDependencies", Set.of());
+                Dependency dependency = new Dependency() {
+                    @Override
+                    public String getName() {
+                        return "example";
+                    }
+
+                    @Override
+                    public String getPath() {
+                        return projectRoot.resolve("lib/example.jar").toString();
+                    }
+                };
+                return Map.of("resolvedDependencies", Set.of(dependency));
             }
         };
 
@@ -259,6 +270,8 @@ class DigestScriptTest {
         String xml = Files.readString(dotIDEA.resolve("sample.iml"));
         assertTrue(xml.contains("<sourceFolder url=\"file://$MODULE_DIR$/../src/main/java\" isTestSource=\"false\" />"));
         assertTrue(xml.contains("<sourceFolder url=\"file://$MODULE_DIR$/../src/test/java\" isTestSource=\"true\" />"));
-        assertFalse(xml.contains("resolvedDependencies"));
+        assertTrue(xml.contains("<orderEntry type=\"module-library\" exported=\"\">"));
+        assertTrue(xml.contains("<library name=\"resolvedDependencies\">"));
+        assertTrue(xml.contains("jar://$PROJECT_DIR$/lib/example.jar!/"));
     }
 }
