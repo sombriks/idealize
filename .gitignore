@@ -26,3 +26,4 @@ replay_pid*
 .idea
 out
 !.jbang/jbang.jar
+!IDEALize-fatjar.jar

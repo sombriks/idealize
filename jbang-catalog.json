@@ -1,6 +1,6 @@
 {
   "aliases": {
-    "idealize": {
+    "run": {
       "script-ref": "src/java/IDEALize.java",
       "enable-preview": false
     },
@@ -9,6 +9,10 @@
       "arguments": [
         "--test"
       ],
+      "enable-preview": false
+    },
+    "idealize": {
+      "script-ref": "IDEALize-fatjar.jar",
       "enable-preview": false
     }
   }
