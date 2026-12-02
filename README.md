@@ -54,13 +54,19 @@ A nice `.idea` folder will appear and intellij will be happy.
 
 ## Roadmap
 
-- [ ] digest jbang scripts
+- [X] digest jbang scripts
 - [ ] digest gradle builds
 - [ ] digest maven builds
 - [ ] borg mode, create jbang roots from other tools
 
 ## Motivation
 
-I needed to debug a thing.
+I needed to debug [a thing][hello-javafx].
+
+[hello-javafx]: https://github.com/sombriks/hello-javafx
 
 ## Noteworthy
+
+- [Jbang catalogs][catalogs] are extremely powerful
+
+[catalogs]: https://www.jbang.dev/documentation/jbang/latest/publishing-app-catalogs.html
