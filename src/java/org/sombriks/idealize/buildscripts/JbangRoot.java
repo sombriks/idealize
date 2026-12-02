@@ -28,7 +28,9 @@ public class JbangRoot implements BuildScript {
         if (exitCode != 0)
             throw new RuntimeException("jbang info tools failed with exit code " + exitCode);
         org.json.JSONObject info = new org.json.JSONObject(data);
-        projectMame = info.getString("mainClass");
+        projectMame = info.has("mainClass")
+                ? info.getString("mainClass")
+                : Path.of(info.getString("originalResource")).getFileName().toString();
         jvmDetails = new JvmDetails(){
             @Override
             public String getJavaVersion() {
