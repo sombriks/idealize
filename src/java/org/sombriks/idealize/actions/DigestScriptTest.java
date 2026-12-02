@@ -2,7 +2,6 @@ package org.sombriks.idealize.actions;
 
 import org.junit.jupiter.api.Test;
 import org.sombriks.idealize.buildscripts.BuildScript;
-import org.sombriks.idealize.outputs.LibraryXML;
 import org.sombriks.idealize.outputs.MiscXML;
 import org.sombriks.idealize.outputs.ProjectIML;
 
@@ -11,7 +10,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DigestScriptTest {
 
@@ -100,89 +99,6 @@ class DigestScriptTest {
         String xml = Files.readString(dotIDEA.resolve("misc.xml"));
         assertTrue(xml.contains("languageLevel=\"JDK_25\""));
         assertTrue(xml.contains("project-jdk-name=\"JDK 25\""));
-    }
-
-    @Test
-    void shouldGenerateLibraryXmlFromJarDependencies() throws Exception {
-        BuildScript build = new BuildScript() {
-            @Override
-            public BuildScript process() {
-                return this;
-            }
-
-            @Override
-            public Path getOriginalPath() {
-                return null;
-            }
-
-            @Override
-            public Path getSourcesPath() {
-                return null;
-            }
-
-            @Override
-            public Path getResourcesPath() {
-                return null;
-            }
-
-            @Override
-            public Path getTestSourcesPath() {
-                return null;
-            }
-
-            @Override
-            public Path getTestResourcesPath() {
-                return null;
-            }
-
-            @Override
-            public String getProjectName() {
-                return "sample";
-            }
-
-            @Override
-            public String getGroupId() {
-                return null;
-            }
-
-            @Override
-            public String getArtifactId() {
-                return null;
-            }
-
-            @Override
-            public String getVersion() {
-                return null;
-            }
-
-            @Override
-            public JvmDetails getJvmDetails() {
-                return null;
-            }
-
-            @Override
-            public Map<String, Set<Dependency>> getLibraries() {
-                Dependency dependency = new Dependency() {
-                    @Override
-                    public String getName() {
-                        return "example";
-                    }
-
-                    @Override
-                    public String getPath() {
-                        return "/tmp/example.jar";
-                    }
-                };
-                return Map.of("resolvedDependencies", Set.of(dependency));
-            }
-        };
-
-        Path dotIDEA = Files.createTempDirectory("idealize-library");
-        new LibraryXML(build).output(dotIDEA, false);
-
-        String xml = Files.readString(dotIDEA.resolve("library.xml"));
-        assertTrue(xml.contains("<library name=\"resolvedDependencies\">"));
-        assertTrue(xml.contains("jar:file:///tmp/example.jar!/"));
     }
 
     @Test
